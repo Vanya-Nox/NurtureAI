@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Generator — NurtureAI</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="generator.css"/>
+</head>
+<body>
+
+<div class="gen-layout">
+
+  <!-- ── TOP BAR ── -->
+  <header class="gen-topbar">
+    <div class="gen-topbar__logo">
+      <img src="https://em-content.zobj.net/source/apple/391/seedling_1f331.png" alt="logo" style="width:28px;"/>
+      <span style="font-weight:900;font-size:1.1rem;color:var(--text-dark);">urture<span style="color:var(--green-main);">AI</span></span>
+    </div>
+    <div class="gen-topbar__center">
+      <div class="gen-online-dot"></div>
+      <span style="font-size:0.8rem;color:var(--gray-600);font-weight:600;">Online</span>
+      <div class="topbar__streak" style="margin-left:12px;">🔥 5-day streak</div>
+    </div>
+    <div class="gen-topbar__avatar">
+      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Betty&backgroundColor=b6e3f4" alt="Mrs Betty"/>
+    </div>
+  </header>
+
+  <!-- ── MAIN SCROLL AREA ── -->
+  <main class="gen-main" id="genMain">
+
+    <!-- SCREEN 1: Topic Picker -->
+    <div id="screenPicker">
+
+      <!-- Greeting -->
+      <div class="gen-greeting">
+        <p class="gen-greeting__sub">Hello, Mrs Betty!</p>
+        <h1 class="gen-greeting__title">What will you like your child<br>to learn today?</h1>
+        <p class="gen-greeting__desc">Choose a topic or upload an assignment — NurtureAI creates a personalized Activity in seconds</p>
+      </div>
+
+      <!-- Choose a Child -->
+      <section class="gen-section">
+        <h2 class="gen-section__title">Choose a Child</h2>
+        <div class="child-selector" id="childSelector">
+          <button class="child-btn" data-child-id="amara" data-child-name="Amara" onclick="selectGenChild(this)">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Amara&backgroundColor=ffd5dc" alt="Amara"/>
+            <div>
+              <div class="child-btn__name">Amara</div>
+              <div class="child-btn__meta">Age 5, Grade 1</div>
+            </div>
+          </button>
+          <button class="child-btn" data-child-id="john" data-child-name="John" onclick="selectGenChild(this)">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John&backgroundColor=b6e3f4" alt="John"/>
+            <div>
+              <div class="child-btn__name">John</div>
+              <div class="child-btn__meta">Age 11, Grade 6</div>
+            </div>
+          </button>
+          <button class="child-btn child-btn--add" onclick="showToast('Add child feature coming soon!')">
+            <span class="add-icon">＋</span>
+            <div class="child-btn__name">Add child</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Upload Assignment -->
+      <section class="gen-section">
+        <div class="upload-header">
+          <span>📎 Upload child's assignment</span>
+          <span class="upload-optional">Optional</span>
+        </div>
+        <div class="upload-zone" id="uploadZone"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event)">
+          <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display:none" onchange="handleFileSelect(event)"/>
+          <div class="upload-zone__icon">📄</div>
+          <div class="upload-zone__title">Drop Home work here or Tap to Upload</div>
+          <div class="upload-zone__sub">We'll read it and create a matching activity</div>
+          <div id="uploadedFileName" class="upload-filename" style="display:none;"></div>
+        </div>
+        <div class="upload-types">
+          <button class="upload-type-btn" onclick="document.getElementById('fileInput').click()">📷 Photo</button>
+          <button class="upload-type-btn" onclick="document.getElementById('fileInput').click()">📄 PDF</button>
+          <button class="upload-type-btn" onclick="document.getElementById('fileInput').click()">📝 Word</button>
+          <button class="upload-type-btn" onclick="document.getElementById('fileInput').click()">🖼️ Image</button>
+        </div>
+      </section>
+
+      <!-- Topic Picker -->
+      <section class="gen-section">
+        <div class="topic-picker-header">
+          <h2 class="gen-section__title">Or pick a topic</h2>
+          <span class="topic-selection-status" id="topicStatus">None Selected</span>
+        </div>
+        <div class="gen-topic-grid" id="genTopicGrid">
+          <div class="gen-topic-card" data-topic="Math" data-icon="➕✖️" data-sub="Numbers & counting" onclick="selectGenTopic(this)">
+            <div class="gen-topic-card__check" id="check-Math">✓</div>
+            <div class="gen-topic-icon" style="background:#FFF3E0;">➕✖️</div>
+            <div class="gen-topic-name">Math</div>
+            <div class="gen-topic-sub">Numbers & counting</div>
+          </div>
+          <div class="gen-topic-card" data-topic="Reading" data-icon="📖" data-sub="Words & Letters" onclick="selectGenTopic(this)">
+            <div class="gen-topic-card__check" id="check-Reading">✓</div>
+            <div class="gen-topic-icon" style="background:#E3F2FD;">📖</div>
+            <div class="gen-topic-name">Reading</div>
+            <div class="gen-topic-sub">Words & Letters</div>
+          </div>
+          <div class="gen-topic-card" data-topic="World" data-icon="🌍" data-sub="Places & People" onclick="selectGenTopic(this)">
+            <div class="gen-topic-card__check" id="check-World">✓</div>
+            <div class="gen-topic-icon" style="background:#E8EAF6;">🌍</div>
+            <div class="gen-topic-name">World</div>
+            <div class="gen-topic-sub">Places & People</div>
+          </div>
+          <div class="gen-topic-card" data-topic="Plants" data-icon="🌱" data-sub="Nature & Growth" onclick="selectGenTopic(this)">
+            <div class="gen-topic-card__check" id="check-Plants">✓</div>
+            <div class="gen-topic-icon" style="background:#E8F5E9;">🌱</div>
+            <div class="gen-topic-name">Plants</div>
+            <div class="gen-topic-sub">Nature & Growth</div>
+          </div>
+          <div class="gen-topic-card" data-topic="Measurement" data-icon="📏" data-sub="Size & Distances" onclick="selectGenTopic(this)">
+            <div class="gen-topic-card__check" id="check-Measurement">✓</div>
+            <div class="gen-topic-icon" style="background:#FFF8E1;">📏</div>
+            <div class="gen-topic-name">Measurement</div>
+            <div class="gen-topic-sub">Size & Distances</div>
+          </div>
+          <div class="gen-topic-card" data-topic="Art" data-icon="🎨" data-sub="Colors & Creativity" onclick="selectGenTopic(this)">
+            <div class="gen-topic-card__check" id="check-Art">✓</div>
+            <div class="gen-topic-icon" style="background:#FCE4EC;">🎨</div>
+            <div class="gen-topic-name">Art</div>
+            <div class="gen-topic-sub">Colors & Creativity</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spacer for sticky bar -->
+      <div style="height:80px;"></div>
+    </div><!-- /screenPicker -->
+
+
+    <!-- SCREEN 2: Activity Result -->
+    <div id="screenActivity" style="display:none;">
+
+      <!-- Child + subject pill -->
+      <div class="activity-pill" id="activityPill">
+        <img src="" alt="" id="actPillAvatar" class="activity-pill__avatar"/>
+        <span id="actPillLabel">Amara · Math</span>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="activity-progress-wrap">
+        <div class="activity-progress-bar">
+          <div class="activity-progress-fill" id="actProgressFill" style="width:33%;"></div>
+        </div>
+      </div>
+
+      <!-- Voice Tools -->
+      <div class="voice-tools-bar">
+        <span class="voice-tools-label">Voice Tools</span>
+        <button class="voice-tool-btn" onclick="handleReadAloud()">🎙 Read aloud</button>
+        <button class="voice-tool-btn" onclick="handleSpeakAnswer()">🎤 Speak Answer</button>
+        <button class="voice-tool-btn" onclick="showToast('Translate feature coming soon!')">⟨⟩ Translate</button>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="questionCard">
+        <div class="question-card__header">
+          <span class="question-subject-badge" id="qSubjectBadge">📐 Math</span>
+          <span class="question-counter" id="qCounter">Question 1/3</span>
+        </div>
+        <div class="question-text" id="questionText">What is 5 + 3?</div>
+        <div class="question-visual" id="questionVisual">
+          <div style="font-size:2rem;">🍎</div>
+          <div style="font-weight:700;font-size:0.9rem;color:var(--gray-600);margin-top:6px;">Count the apples</div>
+        </div>
+      </div>
+
+      <!-- Answer Options -->
+      <div class="answer-grid" id="answerGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Feedback Bar -->
+      <div class="feedback-bar" id="feedbackBar" style="display:none;">
+        <span id="feedbackText">Well done! 5 + 3 = 8 ✓</span>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="activity-actions">
+        <button class="act-btn act-btn--ghost" onclick="handleExplain()">Explain this</button>
+        <button class="act-btn act-btn--outline" onclick="resetQuestion()">🔄 Try Again</button>
+        <button class="act-btn act-btn--primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+          Next Question →
+        </button>
+        <button class="act-btn act-btn--primary" id="generateAgainBtn" onclick="goBackToPicker()" style="display:none;">
+          Try Again →
+        </button>
+      </div>
+
+      <div style="height:80px;"></div>
+    </div><!-- /screenActivity -->
+
+  </main><!-- /gen-main -->
+
+
+  <!-- ── STICKY BOTTOM BAR (shows when topic selected) ── -->
+  <div class="gen-sticky-bar" id="genStickyBar" style="display:none;">
+    <div class="gen-sticky-bar__label" id="genStickyLabel">Creating Activity for Amara - Math</div>
+    <button class="gen-sticky-bar__btn" id="genStickyBtn" onclick="startGenerate()">
+      <span id="genBtnText">Generate Activity →</span>
+      <span id="genBtnLoader" class="loader" style="display:none;"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <!-- ── FLOATING MIC BUTTON ── -->
+  <button class="fab-mic" id="fabMic" onclick="toggleVoiceAssistant()" title="AI Voice Assistant">
+    🎤
+  </button>
+
+  <!-- ── AI VOICE ASSISTANT PANEL ── -->
+  <div class="voice-assistant-panel" id="voiceAssistantPanel" style="display:none;">
+    <div class="va-panel__header">
+      <div class="va-panel__title">AI Voice Assistant</div>
+      <button class="va-panel__close" onclick="toggleVoiceAssistant()">✕</button>
+    </div>
+    <div class="va-chat" id="vaChat">
+      <div class="va-bubble va-bubble--ai">
+        Hello! I can help you understand your child's topic. You can type or speak to me 🌱
+      </div>
+    </div>
+    <div class="va-panel__footer">
+      <div class="va-translate-row">
+        <span style="font-size:0.75rem;color:var(--gray-400);">🌐 Translate replies to:</span>
+        <select class="va-lang-select" id="vaLang">
+          <option value="en">English</option>
+          <option value="yo">Yoruba</option>
+          <option value="ha">Hausa</option>
+          <option value="ig">Igbo</option>
+          <option value="zu">Zulu</option>
+          <option value="sw">Swahili</option>
+        </select>
+      </div>
+      <div class="va-input-row">
+        <input type="text" id="vaInput" class="va-input" placeholder="Type or tap mic…"
+          onkeydown="if(event.key==='Enter') sendVoiceMessage()"/>
+        <button class="va-mic-btn" onclick="sendVoiceMessage()">▶</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /gen-layout -->
+
+<!-- Nav back -->
+<div style="position:fixed;top:16px;left:16px;z-index:2000;" id="backBtn" style="display:none;">
+  <a href="activity-library.html" style="font-size:1.3rem;color:var(--gray-600);text-decoration:none;">←</a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="supabase.js"></script>
+<script>
+
+// ── STATE ───────────────────────────────────────
+let selectedChild  = { id: null, name: 'Amara', seed: 'Amara' };
+let selectedTopic  = null;
+let uploadedFile   = null;
+let currentQ       = 0;
+let questions      = [];
+let answeredCorrect = false;
+
+// ── CHILD SELECTION ────────────────────────────
+function selectGenChild(btn) {
+  document.querySelectorAll('.child-btn').forEach(b => b.classList.remove('child-btn--active'));
+  btn.classList.add('child-btn--active');
+  selectedChild = {
+    id:   btn.dataset.childId,
+    name: btn.dataset.childName,
+    seed: btn.dataset.childName
+  };
+  updateStickyBar();
+}
+
+// Auto-select first child on load
+window.addEventListener('DOMContentLoaded', () => {
+  const first = document.querySelector('.child-btn:not(.child-btn--add)');
+  if (first) selectGenChild(first);
+});
+
+// ── TOPIC SELECTION ────────────────────────────
+function selectGenTopic(card) {
+  const topic = card.dataset.topic;
+
+  // Toggle off if already selected
+  if (card.classList.contains('gen-topic-card--selected')) {
+    card.classList.remove('gen-topic-card--selected');
+    selectedTopic = null;
+    document.getElementById('topicStatus').textContent = 'None Selected';
+    document.getElementById('genStickyBar').style.display = 'none';
+    return;
+  }
+
+  // Deselect all, select this one
+  document.querySelectorAll('.gen-topic-card').forEach(c => c.classList.remove('gen-topic-card--selected'));
+  card.classList.add('gen-topic-card--selected');
+  selectedTopic = topic;
+  document.getElementById('topicStatus').textContent = 'One Selected';
+  updateStickyBar();
+  document.getElementById('genStickyBar').style.display = 'flex';
+}
+
+function updateStickyBar() {
+  if (!selectedTopic) return;
+  document.getElementById('genStickyLabel').textContent =
+    `Creating Activity for ${selectedChild.name} - ${selectedTopic}`;
+}
+
+// ── FILE UPLOAD ────────────────────────────────
+function handleDragOver(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.add('upload-zone--active');
+}
+function handleDragLeave(e) {
+  document.getElementById('uploadZone').classList.remove('upload-zone--active');
+}
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('upload-zone--active');
+  const file = e.dataTransfer.files[0];
+  if (file) processFile(file);
+}
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) processFile(file);
+}
+function processFile(file) {
+  uploadedFile = file;
+  const nameEl = document.getElementById('uploadedFileName');
+  nameEl.textContent = `✅ ${file.name} — ready to analyse`;
+  nameEl.style.display = 'block';
+  document.getElementById('uploadZone').classList.add('upload-zone--has-file');
+  showToast(`📎 "${file.name}" uploaded!`);
+}
+
+// ── GENERATE ACTIVITY ──────────────────────────
+function startGenerate() {
+  if (!selectedTopic) { showToast('Please pick a topic first!'); return; }
+
+  const btn    = document.getElementById('genStickyBtn');
+  const text   = document.getElementById('genBtnText');
+  const loader = document.getElementById('genBtnLoader');
+  btn.disabled = true;
+  text.style.display   = 'none';
+  loader.style.display = 'flex';
+
+  // Simulate generation (1.5s) then show activity
+  setTimeout(() => {
+    btn.disabled = false;
+    text.style.display   = 'inline';
+    loader.style.display = 'none';
+    loadActivity();
+  }, 1500);
+}
+
+// ── ACTIVITY QUESTIONS DATA ────────────────────
+const QUESTION_SETS = {
+  Math: [
+    { q: 'What is 5 + 3?', visual: '🍎', visualHint: 'Count the apples', options: [8,7,9,6], correct: 0 },
+    { q: 'What is 10 − 4?', visual: '🍊', visualHint: 'Count the oranges', options: [5,6,7,4], correct: 1 },
+    { q: 'What is 3 × 2?', visual: '⭐', visualHint: 'Count the stars in groups', options: [5,7,6,8], correct: 2 }
+  ],
+  Reading: [
+    { q: 'Which word rhymes with "CAT"?', visual: '📖', visualHint: 'Think of words that end in -AT', options: ['Dog','Hat','Cup','Run'], correct: 1 },
+    { q: 'What is the opposite of BIG?', visual: '🔤', visualHint: 'Think about size', options: ['Tall','Fast','Small','Dark'], correct: 2 },
+    { q: 'Choose the correct spelling:', visual: '✏️', visualHint: 'Sound it out', options: ['Elefant','Elifant','Elephant','Elaephant'], correct: 2 }
+  ],
+  Plants: [
+    { q: 'What do plants need to grow?', visual: '🌱', visualHint: 'Think about what you give a plant', options: ['Music','Sunlight & Water','TV','Cold Air'], correct: 1 },
+    { q: 'Which part of a plant makes food?', visual: '🍃', visualHint: 'It is usually green', options: ['Root','Stem','Leaf','Flower'], correct: 2 },
+    { q: 'What comes out of a seed first?', visual: '🌰', visualHint: 'It grows down into the soil', options: ['Flower','Fruit','Leaf','Root'], correct: 3 }
+  ],
+  World: [
+    { q: 'Which continent is Nigeria in?', visual: '🌍', visualHint: 'Look at the globe', options: ['Asia','Europe','Africa','America'], correct: 2 },
+    { q: 'What is the capital of South Africa?', visual: '🗺️', visualHint: 'A city in the south', options: ['Lagos','Cairo','Nairobi','Pretoria'], correct: 3 },
+    { q: 'How many continents are there?', visual: '🌐', visualHint: 'Count on the globe', options: ['5','6','7','8'], correct: 2 }
+  ],
+  Measurement: [
+    { q: 'Which is longer — 1 meter or 50 cm?', visual: '📏', visualHint: '100 cm = 1 meter', options: ['50 cm','1 meter','They are equal','Cannot tell'], correct: 1 },
+    { q: 'How many cm are in 1 meter?', visual: '📐', visualHint: 'Count the small lines on a ruler', options: ['10','50','100','1000'], correct: 2 },
+    { q: 'What do we use to measure weight?', visual: '⚖️', visualHint: 'You step on this', options: ['Ruler','Thermometer','Scale','Cup'], correct: 2 }
+  ],
+  Art: [
+    { q: 'Which colours make GREEN?', visual: '🎨', visualHint: 'Mix two primary colours', options: ['Red + Blue','Blue + Yellow','Red + Yellow','Black + White'], correct: 1 },
+    { q: 'What shape has 3 sides?', visual: '🔺', visualHint: 'Count the corners', options: ['Square','Circle','Triangle','Rectangle'], correct: 2 },
+    { q: 'Which is a warm colour?', visual: '🌈', visualHint: 'Think of fire', options: ['Blue','Green','Purple','Orange'], correct: 3 }
+  ]
+};
+
+function loadActivity() {
+  questions = QUESTION_SETS[selectedTopic] || QUESTION_SETS.Math;
+  currentQ  = 0;
+
+  // Switch screens
+  document.getElementById('screenPicker').style.display   = 'none';
+  document.getElementById('screenActivity').style.display = 'block';
+  document.getElementById('genStickyBar').style.display   = 'none';
+  document.getElementById('fabMic').style.display         = 'none';
+
+  // Set pill
+  document.getElementById('actPillLabel').textContent = `${selectedChild.name} · ${selectedTopic}`;
+  document.getElementById('actPillAvatar').src =
+    `https://api.dicebear.com/7.x/avataaars/svg?seed=${selectedChild.seed}&backgroundColor=ffd5dc`;
+
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuestion() {
+  const q   = questions[currentQ];
+  const num = currentQ + 1;
+  const tot = questions.length;
+
+  // Progress bar
+  document.getElementById('actProgressFill').style.width = `${(num / tot) * 100}%`;
+  document.getElementById('qCounter').textContent = `Question ${num}/${tot}`;
+  document.getElementById('qSubjectBadge').textContent =
+    selectedTopic === 'Math' ? `📐 ${selectedTopic}` :
+    selectedTopic === 'Reading' ? `📖 ${selectedTopic}` :
+    selectedTopic === 'Plants' ? `🌱 ${selectedTopic}` :
+    `📚 ${selectedTopic}`;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('questionVisual').innerHTML = `
+    <div style="font-size:2.2rem;">${q.visual}</div>
+    <div style="font-weight:700;font-size:0.88rem;color:var(--gray-600);margin-top:6px;">${q.visualHint}</div>`;
+
+  // Render answer options
+  const grid = document.getElementById('answerGrid');
+  grid.innerHTML = q.options.map((opt, i) => `
+    <button class="answer-tile" onclick="handleAnswer(${i}, ${q.correct})">
+      <div class="answer-tile__dots" aria-hidden="true">
+        ${generateDots(i)}
+      </div>
+      <div class="answer-tile__num">${opt}</div>
+    </button>`).join('');
+
+  // Hide feedback and actions
+  document.getElementById('feedbackBar').style.display = 'none';
+  document.getElementById('nextBtn').style.display         = 'none';
+  document.getElementById('generateAgainBtn').style.display = 'none';
+  answeredCorrect = false;
+}
+
+function generateDots(index) {
+  const counts = [8, 7, 9, 5];
+  const count  = counts[index] || 6;
+  return Array(count).fill('<span class="dot"></span>').join('');
+}
+
+function handleAnswer(chosen, correct) {
+  const tiles = document.querySelectorAll('.answer-tile');
+  tiles.forEach((t, i) => {
+    t.disabled = true;
+    if (i === correct) t.classList.add('answer-tile--correct');
+    else if (i === chosen && chosen !== correct) t.classList.add('answer-tile--wrong');
+  });
+
+  const q          = questions[currentQ];
+  const isCorrect  = chosen === correct;
+  const feedbackBar = document.getElementById('feedbackBar');
+  feedbackBar.style.display = 'flex';
+  feedbackBar.className     = `feedback-bar ${isCorrect ? 'feedback-bar--correct' : 'feedback-bar--wrong'}`;
+  document.getElementById('feedbackText').textContent =
+    isCorrect
+      ? `✅ Well done! ${q.q.replace('?','')} = ${q.options[correct]}`
+      : `❌ Not quite! The answer is ${q.options[correct]}. Try again!`;
+
+  answeredCorrect = isCorrect;
+
+  // Show next or finish
+  if (currentQ < questions.length - 1) {
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+  } else {
+    document.getElementById('generateAgainBtn').style.display = 'inline-flex';
+    document.getElementById('generateAgainBtn').textContent   = '🏆 Done! Try Another →';
+    // Log progress
+    try {
+      NurtureDB.logProgress({
+        childId:     selectedChild.id,
+        subject:     selectedTopic,
+        topic:       selectedTopic,
+        score:       questions.filter((_, i) => i <= currentQ).length,
+        durationMin: 5
+      });
+    } catch (e) {}
+  }
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+function resetQuestion() {
+  renderQuestion();
+}
+
+function goBackToPicker() {
+  document.getElementById('screenActivity').style.display = 'none';
+  document.getElementById('screenPicker').style.display   = 'block';
+  document.getElementById('fabMic').style.display         = 'flex';
+  // Reset selections
+  selectedTopic = null;
+  document.querySelectorAll('.gen-topic-card').forEach(c => c.classList.remove('gen-topic-card--selected'));
+  document.getElementById('topicStatus').textContent      = 'None Selected';
+  document.getElementById('genStickyBar').style.display   = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── VOICE TOOLS ────────────────────────────────
+function handleReadAloud() {
+  const text = document.getElementById('questionText')?.textContent;
+  if (!text) return;
+  if ('speechSynthesis' in window) {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.rate = 0.85;
+    speechSynthesis.speak(utt);
+    showToast('🎙 Reading aloud…');
+  } else {
+    showToast('Read aloud not supported on this device');
+  }
+}
+
+function handleSpeakAnswer() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    showToast('Voice input not supported on this browser');
+    return;
+  }
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new Rec();
+  rec.lang = 'en-US';
+  rec.start();
+  showToast('🎤 Listening… say your answer');
+  rec.onresult = (e) => {
+    const said = e.results[0][0].transcript;
+    showToast(`You said: "${said}"`);
+    // Try to match to one of the answer tiles
+    const tiles = document.querySelectorAll('.answer-tile');
+    tiles.forEach(t => {
+      if (t.querySelector('.answer-tile__num')?.textContent?.toString() === said.trim()) {
+        t.click();
+      }
+    });
+  };
+  rec.onerror = () => showToast('Could not hear you — please try again');
+}
+
+// ── AI VOICE ASSISTANT ─────────────────────────
+function toggleVoiceAssistant() {
+  const panel = document.getElementById('voiceAssistantPanel');
+  const isOpen = panel.style.display !== 'none';
+  panel.style.display = isOpen ? 'none' : 'flex';
+  if (!isOpen) document.getElementById('vaInput').focus();
+}
+
+function sendVoiceMessage() {
+  const input = document.getElementById('vaInput');
+  const msg   = input.value.trim();
+  if (!msg) return;
+
+  const chat = document.getElementById('vaChat');
+
+  // Add user bubble
+  chat.innerHTML += `<div class="va-bubble va-bubble--user">${msg}</div>`;
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+
+  // Simulate AI thinking then responding
+  chat.innerHTML += `<div class="va-bubble va-bubble--ai va-bubble--loading">...</div>`;
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+    const dots = chat.querySelector('.va-bubble--loading');
+    if (dots) dots.remove();
+    const reply = getVAReply(msg);
+    chat.innerHTML += `<div class="va-bubble va-bubble--ai">${reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+
+    // Read aloud if browser supports it
+    if ('speechSynthesis' in window) {
+      const utt = new SpeechSynthesisUtterance(reply);
+      utt.rate = 0.9;
+      speechSynthesis.speak(utt);
+    }
+  }, 1000);
+}
+
+function getVAReply(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('math') || m.includes('number') || m.includes('add') || m.includes('plus'))
+    return `Great choice! For Math, we use things like apples, beans, or fingers to count. Start simple — "If you have 3 apples and I give you 2 more, how many do you have?" 🍎`;
+  if (m.includes('read') || m.includes('word') || m.includes('letter'))
+    return `For Reading, try sounding out letters together. Point to words in books, signs, or food boxes around the house. Every word counts! 📖`;
+  if (m.includes('plant') || m.includes('nature'))
+    return `Plants are amazing! Go outside and find a leaf together. Ask: What colour is it? Does it feel smooth or rough? Plants teach observation skills. 🌱`;
+  if (m.includes('help') || m.includes('how'))
+    return `I'm here to help! You can ask me about any topic: Math, Reading, Plants, Art, World, or Measurement. Just type your question! 😊`;
+  if (m.includes('hello') || m.includes('hi'))
+    return `Hello! I'm your NurtureAI assistant. I'm here to help you support your child's learning. What topic can I help with today? 🌱`;
+  return `That's a great question! I'd suggest making it hands-on — use everyday objects at home to explore "${msg}". Would you like me to suggest a specific activity? 💡`;
+}
+
+// ── EXPLAIN THIS ───────────────────────────────
+function handleExplain() {
+  const q = questions[currentQ];
+  showToast(`💡 ${q.q} — ${q.visualHint}`);
+  // Open voice assistant with explanation
+  document.getElementById('voiceAssistantPanel').style.display = 'flex';
+  const chat = document.getElementById('vaChat');
+  chat.innerHTML += `<div class="va-bubble va-bubble--ai">
+    Let me explain: ${q.q}<br><br>${q.visualHint}. The answer is <strong>${q.options[q.correct]}</strong>. 
+    Try using objects at home to visualise it! 🌟
+  </div>`;
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// ── INIT ───────────────────────────────────────
+try {
+  NurtureDB.loadTopBarData();
+} catch (e) {}
+
+</script>
+</body>
+</html>

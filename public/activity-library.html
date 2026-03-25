@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Activity Library — NurtureAI</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__logo">
+        <img src="https://em-content.zobj.net/source/apple/391/seedling_1f331.png" alt="NurtureAI" class="sidebar__logo-img"/>
+        <span class="sidebar__logo-text">urture<span class="logo-ai">AI</span></span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="dashboard.html" class="sidebar__link">
+          <span class="sidebar__icon">👤</span> Dashboard
+        </a>
+        <a href="ai-generator.html" class="sidebar__link">
+          <span class="sidebar__icon">🤖</span> AI Generator
+        </a>
+        <a href="activity-library.html" class="sidebar__link sidebar__link--active">
+          <span class="sidebar__icon">📋</span> Activity Library
+        </a>
+        <a href="#" class="sidebar__link">
+          <span class="sidebar__icon">⭐</span> Progress
+        </a>
+        <a href="#" class="sidebar__link">
+          <span class="sidebar__icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <a href="index.html" class="sidebar__logout">
+        <span>↩</span> Log out
+      </a>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="app-main">
+
+      <!-- Top Bar -->
+      <div class="app-topbar">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div class="topbar__greeting">
+          <h1 class="topbar__title">Hello, Mrs Betty!</h1>
+          <div class="topbar__search">
+            <input type="text" id="librarySearch" placeholder="What would you like to help your child learn today?" class="topbar__input"/>
+            <button class="topbar__search-btn" onclick="handleLibrarySearch()">🔍</button>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <button class="topbar__notif" title="Notifications">🔔</button>
+          <div class="topbar__streak">🔥 5-day streak</div>
+          <div class="topbar__avatar">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Betty&backgroundColor=b6e3f4" alt="Mrs Betty"/>
+            <span>▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Body -->
+      <div class="app-body">
+
+        <!-- LEFT / MAIN COLUMN -->
+        <div class="app-col-main">
+
+          <!-- Choose a Child -->
+          <section class="dash-section">
+            <h2 class="dash-section__title" style="margin-bottom:14px;">Choose a child</h2>
+            <div class="child-selector">
+              <button class="child-btn child-btn--active" data-child="amara" onclick="selectChild(this)">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Amara&backgroundColor=ffd5dc" alt="Amara"/>
+                <div>
+                  <div class="child-btn__name">Amara</div>
+                  <div class="child-btn__meta">Age 5, Grade 1</div>
+                </div>
+              </button>
+              <button class="child-btn" data-child="john" onclick="selectChild(this)">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John&backgroundColor=b6e3f4" alt="John"/>
+                <div>
+                  <div class="child-btn__name">John</div>
+                  <div class="child-btn__meta">Age 11, Grade 6</div>
+                </div>
+              </button>
+              <button class="child-btn child-btn--add" onclick="showToast('Add child feature coming soon!')">
+                <span class="add-icon">＋</span>
+                <div class="child-btn__name">Add child</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Choose Topic -->
+          <section class="dash-section">
+            <h2 class="dash-section__title" style="margin-bottom:16px;">Choose topic</h2>
+            <div class="topic-grid" id="topicGrid">
+
+              <div class="topic-card" onclick="selectTopic(this, 'Math', 'Numbers &amp; counting')">
+                <button class="topic-bookmark" title="Save">🔖</button>
+                <div class="topic-card__icon" style="background:#FFF3E0;">➕✖️</div>
+                <div class="topic-card__name">Math</div>
+                <div class="topic-card__sub">Numbers & counting</div>
+                <button class="topic-card__go">▶</button>
+              </div>
+
+              <div class="topic-card" onclick="selectTopic(this, 'Reading', 'Words &amp; letters')">
+                <button class="topic-bookmark" title="Save">🔖</button>
+                <div class="topic-card__icon" style="background:#E3F2FD;">📖</div>
+                <div class="topic-card__name">Reading</div>
+                <div class="topic-card__sub">Words & letters</div>
+                <button class="topic-card__go">▶</button>
+              </div>
+
+              <div class="topic-card" onclick="selectTopic(this, 'Plants', 'Nature &amp; growth')">
+                <button class="topic-bookmark" title="Save">🔖</button>
+                <div class="topic-card__icon" style="background:#E8F5E9;">🌱</div>
+                <div class="topic-card__name">Plants</div>
+                <div class="topic-card__sub">Nature & growth</div>
+                <button class="topic-card__go">▶</button>
+              </div>
+
+              <div class="topic-card" onclick="selectTopic(this, 'Measurement', 'Size &amp; distance')">
+                <button class="topic-bookmark" title="Save">🔖</button>
+                <div class="topic-card__icon" style="background:#FFF8E1;">📏</div>
+                <div class="topic-card__name">Measurement</div>
+                <div class="topic-card__sub">Size & distance</div>
+                <button class="topic-card__go">▶</button>
+              </div>
+
+              <div class="topic-card" onclick="selectTopic(this, 'Art', 'Colour &amp; creativity')">
+                <button class="topic-bookmark" title="Save">🔖</button>
+                <div class="topic-card__icon" style="background:#FCE4EC;">🎨</div>
+                <div class="topic-card__name">Art</div>
+                <div class="topic-card__sub">Colour & creativity</div>
+                <button class="topic-card__go">▶</button>
+              </div>
+
+              <div class="topic-card" onclick="selectTopic(this, 'World', 'Places &amp; people')">
+                <button class="topic-bookmark" title="Save">🔖</button>
+                <div class="topic-card__icon" style="background:#E8EAF6;">🌍</div>
+                <div class="topic-card__name">World</div>
+                <div class="topic-card__sub">Places & people</div>
+                <button class="topic-card__go">▶</button>
+              </div>
+
+            </div>
+
+            <div style="text-align:center;margin-top:20px;">
+              <button class="more-topics-btn" onclick="showToast('More topics coming soon!')">
+                More Topics ▶
+              </button>
+            </div>
+          </section>
+
+          <!-- Generate Button -->
+          <div style="padding:0 0 28px;">
+            <button class="btn btn--primary btn--lg" id="generateLibraryBtn" onclick="generateLibraryActivity()" style="border-radius:99px;padding:16px 40px;font-size:1rem;">
+              <span id="genLibText">Generate Activity →</span>
+              <span id="genLibLoader" class="loader" style="display:none;"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+
+          <!-- Activity Result (hidden by default) -->
+          <div class="activity-card" id="libActivityCard" style="display:none;">
+            <div class="activity-card__header">
+              <span class="activity-card__icon">🎯</span>
+              <div>
+                <div class="activity-card__label">Activity Ready!</div>
+                <div class="activity-card__topic" id="libActivityTopic"></div>
+              </div>
+              <button class="activity-card__close" id="libActivityClose">✕</button>
+            </div>
+            <div class="activity-card__body" id="libActivityBody"></div>
+            <div class="activity-card__actions">
+              <button class="btn btn--outline" style="font-size:0.85rem;padding:10px 18px;" onclick="generateLibraryActivity()">🔄 Try Another</button>
+              <button class="btn btn--primary" style="font-size:0.85rem;padding:10px 18px;" onclick="shareActivity()">📲 Share via WhatsApp</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="app-col-side">
+
+          <!-- Continue Lesson -->
+          <section class="dash-section continue-lesson-card">
+            <h2 class="dash-section__title" style="margin-bottom:14px;">Continue Lesson</h2>
+            <div class="continue-lesson-body">
+              <div class="continue-lesson-info">
+                <div class="continue-lesson-name">Art</div>
+                <div class="continue-lesson-sub">Colour & creativity</div>
+              </div>
+              <div class="continue-lesson-icon">🎨</div>
+              <a href="#" class="continue-lesson-arrow">▶</a>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:50%;"></div>
+              </div>
+              <span class="progress-pct">50%</span>
+            </div>
+          </section>
+
+          <!-- Saved Activities -->
+          <section class="dash-section">
+            <h2 class="dash-section__title" style="margin-bottom:14px;">Saved Activity</h2>
+            <div class="saved-side-list">
+              <div class="saved-side-item">
+                <div class="saved-card__icon" style="background:#FFF3E0;width:48px;height:48px;font-size:1.2rem;">➕✖️</div>
+                <div>
+                  <div class="saved-side-name">Math</div>
+                  <div class="saved-side-sub">Numbers & counting</div>
+                </div>
+                <button class="saved-card__menu" title="Options" style="margin-left:auto;">⋮</button>
+              </div>
+              <div class="saved-side-item">
+                <div class="saved-card__icon" style="background:#E3F2FD;width:48px;height:48px;font-size:1.2rem;">📖</div>
+                <div>
+                  <div class="saved-side-name">Reading</div>
+                  <div class="saved-side-sub">Words & letters</div>
+                </div>
+                <button class="saved-card__menu" title="Options" style="margin-left:auto;">⋮</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div><!-- /app-body -->
+    </main>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="toast" id="toast"></div>
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // Mobile sidebar toggle
+    const toggleBtn = document.getElementById('sidebarToggle');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('sidebarOverlay');
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+
+    // ── State ────────────────────────────────
+    let selectedTopic    = 'Math';
+    let selectedChildId  = null;
+    let currentUser      = null;
+
+    // ── Init ─────────────────────────────────
+    async function initLibrary() {
+      try {
+        currentUser = await NurtureDB.getCurrentUser();
+        if (currentUser) {
+          const profile = await NurtureDB.getUserProfile();
+          if (profile?.full_name) {
+            document.querySelector('.topbar__title').textContent =
+              `Hello, ${profile.full_name.split(' ')[0]}!`;
+          }
+          // Load real children
+          const children = await NurtureDB.getChildren();
+          if (children.length > 0) renderChildren(children);
+          // Load saved activities into sidebar
+          const saved = await NurtureDB.getSavedActivities();
+          if (saved.length > 0) renderSavedSide(saved);
+        }
+      } catch (e) {
+        console.log('Demo mode');
+      }
+    }
+
+    function renderChildren(children) {
+      const sel = document.querySelector('.child-selector');
+      if (!sel) return;
+      const addBtn = sel.querySelector('.child-btn--add');
+      children.forEach(child => {
+        const btn = document.createElement('button');
+        btn.className = 'child-btn';
+        btn.dataset.childId = child.id;
+        btn.onclick = () => selectChild(btn);
+        btn.innerHTML = `
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${child.name}&backgroundColor=ffd5dc" alt="${child.name}"/>
+          <div>
+            <div class="child-btn__name">${child.name}</div>
+            <div class="child-btn__meta">Age ${child.age}, Grade ${child.grade}</div>
+          </div>`;
+        sel.insertBefore(btn, addBtn);
+      });
+      // Select first real child
+      const first = sel.querySelector('.child-btn:not(.child-btn--add)');
+      if (first) selectChild(first);
+    }
+
+    function renderSavedSide(saved) {
+      const list = document.querySelector('.saved-side-list');
+      if (!list) return;
+      const icons = { Math:'➕✖️', Reading:'📖', Plants:'🌱', Art:'🎨', World:'🌍', Measurement:'📏' };
+      const bgs   = { Math:'#FFF3E0', Reading:'#E3F2FD', Plants:'#E8F5E9', Art:'#FCE4EC', World:'#E8EAF6', Measurement:'#FFF8E1' };
+      list.innerHTML = saved.slice(0, 3).map(item => `
+        <div class="saved-side-item">
+          <div class="saved-card__icon" style="background:${bgs[item.subject]||'#F5F5F5'};width:48px;height:48px;font-size:1.2rem;">
+            ${icons[item.subject]||'📋'}
+          </div>
+          <div>
+            <div class="saved-side-name">${item.subject}</div>
+            <div class="saved-side-sub">${item.topic}</div>
+          </div>
+          <button class="saved-card__menu" style="margin-left:auto;"
+            onclick="removeSaved('${item.id}')">⋮</button>
+        </div>`).join('');
+    }
+
+    async function removeSaved(id) {
+      await NurtureDB.deleteSavedActivity(id);
+      showToast('Removed from saved');
+      const saved = await NurtureDB.getSavedActivities();
+      renderSavedSide(saved);
+    }
+
+    // ── Child selector ────────────────────────
+    function selectChild(btn) {
+      document.querySelectorAll('.child-btn').forEach(b => b.classList.remove('child-btn--active'));
+      btn.classList.add('child-btn--active');
+      selectedChildId = btn.dataset.childId || null;
+      const name = btn.querySelector('.child-btn__name')?.textContent;
+      if (name) showToast(`Selected: ${name}`);
+    }
+
+    // ── Topic selection ───────────────────────
+    function selectTopic(card, name) {
+      document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('topic-card--active'));
+      card.classList.add('topic-card--active');
+      selectedTopic = name;
+    }
+
+    // ── Generate & save activity ──────────────
+    async function generateLibraryActivity() {
+      const btn    = document.getElementById('generateLibraryBtn');
+      const text   = document.getElementById('genLibText');
+      const loader = document.getElementById('genLibLoader');
+      const card   = document.getElementById('libActivityCard');
+      const body   = document.getElementById('libActivityBody');
+      const topicEl = document.getElementById('libActivityTopic');
+
+      btn.disabled = true;
+      text.style.display   = 'none';
+      loader.style.display = 'flex';
+      card.style.display   = 'none';
+
+      await new Promise(r => setTimeout(r, 1200));
+
+      const activity = getMockActivity(selectedTopic);
+      topicEl.textContent = selectedTopic;
+      body.innerHTML      = buildActivityHTML(activity);
+      card.style.display  = 'block';
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      btn.disabled = false;
+      text.style.display   = 'inline';
+      loader.style.display = 'none';
+
+      // Log this activity to progress history
+      try {
+        await NurtureDB.logProgress({
+          childId:     selectedChildId,
+          subject:     selectedTopic,
+          topic:       activity.topic,
+          durationMin: 10
+        });
+        await NurtureDB.updateStreak();
+      } catch (e) { /* demo mode */ }
+    }
+
+    // ── Bookmark / Save topic ─────────────────
+    async function handleBookmark(btn, topicName, topicSub) {
+      btn.classList.toggle('bookmarked');
+      if (btn.classList.contains('bookmarked')) {
+        showToast('🔖 Saved!');
+        try {
+          await NurtureDB.saveActivity({
+            topic:    topicSub,
+            subject:  topicName,
+            content:  JSON.stringify(getMockActivity(topicName)),
+            childId:  selectedChildId
+          });
+          const saved = await NurtureDB.getSavedActivities();
+          renderSavedSide(saved);
+        } catch (e) { /* demo mode */ }
+      } else {
+        showToast('Removed from saved');
+      }
+    }
+
+    function shareActivity() {
+      const topic = document.getElementById('libActivityTopic');
+      const body  = document.getElementById('libActivityBody');
+      const txt = `🌱 NurtureAI Activity: ${topic.textContent}\n\n${body.innerText}\n\nTry it free: https://nurtureai.com`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    document.getElementById('libActivityClose').addEventListener('click', () => {
+      document.getElementById('libActivityCard').style.display = 'none';
+    });
+
+    function handleLibrarySearch() {
+      const val = document.getElementById('librarySearch').value.trim();
+      if (val) {
+        selectedTopic = val;
+        showToast(`Generating activity for: ${val}`);
+        generateLibraryActivity();
+      }
+    }
+
+    // Attach bookmarks
+    document.querySelectorAll('.topic-bookmark').forEach((btn, i) => {
+      const card = btn.closest('.topic-card');
+      const name = card?.querySelector('.topic-card__name')?.textContent || 'Topic';
+      const sub  = card?.querySelector('.topic-card__sub')?.textContent  || '';
+      btn.addEventListener('click', (e) => { e.stopPropagation(); handleBookmark(btn, name, sub); });
+    });
+
+    // Wire up logout
+    document.querySelector('.sidebar__logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await NurtureDB.authLogout();
+    });
+
+    initLibrary();
+  </script>
+</body>
+</html>

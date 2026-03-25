@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — NurtureAI</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__logo">
+        <img src="https://em-content.zobj.net/source/apple/391/seedling_1f331.png" alt="NurtureAI" class="sidebar__logo-img"/>
+        <span class="sidebar__logo-text">urture<span class="logo-ai">AI</span></span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="dashboard.html" class="sidebar__link sidebar__link--active">
+          <span class="sidebar__icon">👤</span> Dashboard
+        </a>
+        <a href="ai-generator.html" class="sidebar__link">
+          <span class="sidebar__icon">🤖</span> AI Generator
+        </a>
+        <a href="activity-library.html" class="sidebar__link">
+          <span class="sidebar__icon">📋</span> Activity Library
+        </a>
+        <a href="#" class="sidebar__link">
+          <span class="sidebar__icon">⭐</span> Progress
+        </a>
+        <a href="#" class="sidebar__link">
+          <span class="sidebar__icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <a href="index.html" class="sidebar__logout">
+        <span>↩</span> Log out
+      </a>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="app-main">
+
+      <!-- Top Bar -->
+      <div class="app-topbar">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div class="topbar__greeting">
+          <h1 class="topbar__title">Hello, Mrs Betty!</h1>
+          <div class="topbar__search">
+            <input type="text" placeholder="What would you like to help your child learn today?" class="topbar__input"/>
+            <button class="topbar__search-btn">🔍</button>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <button class="topbar__notif" title="Notifications">🔔</button>
+          <div class="topbar__streak">🔥 5-day streak</div>
+          <div class="topbar__avatar">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Betty&backgroundColor=b6e3f4" alt="Mrs Betty"/>
+            <span>▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Body -->
+      <div class="app-body">
+
+        <!-- LEFT COLUMN -->
+        <div class="app-col-main">
+
+          <!-- Saved Activity -->
+          <section class="dash-section">
+            <div class="dash-section__header">
+              <h2 class="dash-section__title">Saved Activity</h2>
+              <a href="activity-library.html" class="dash-see-more">See More <span class="arrow-circle">▶</span></a>
+            </div>
+            <div class="saved-activities-row">
+              <div class="saved-card">
+                <button class="saved-card__menu" title="Options">⋮</button>
+                <div class="saved-card__icon" style="background:#FFF3E0;">➕✖️</div>
+                <div class="saved-card__name">Math</div>
+                <div class="saved-card__sub">Numbers & counting</div>
+              </div>
+              <div class="saved-card">
+                <button class="saved-card__menu" title="Options">⋮</button>
+                <div class="saved-card__icon" style="background:#E3F2FD;">📖</div>
+                <div class="saved-card__name">Reading</div>
+                <div class="saved-card__sub">Words & letters</div>
+              </div>
+              <div class="saved-card">
+                <button class="saved-card__menu" title="Options">⋮</button>
+                <div class="saved-card__icon" style="background:#E8F5E9;">🌱</div>
+                <div class="saved-card__name">Plants</div>
+                <div class="saved-card__sub">Nature & growth</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Achievements + Quick Lesson -->
+          <div class="dash-two-col">
+            <!-- Recent Achievements -->
+            <section class="dash-section achievement-card">
+              <h2 class="dash-section__title">Recent Achievements</h2>
+              <div class="achievement-body">
+                <div class="achievement-trophy">🏆</div>
+                <div class="achievement-text">
+                  <div class="achievement-headline">Keep it up, John!</div>
+                  <p>John got the <strong>Best in Math</strong> award</p>
+                </div>
+              </div>
+              <button class="btn btn--primary" style="font-size:0.85rem;padding:10px 20px;margin-top:16px;">
+                View Achievements
+              </button>
+            </section>
+
+            <!-- Quick Lesson -->
+            <section class="dash-section quick-lesson-card">
+              <h2 class="dash-section__title">Quick lesson</h2>
+              <div class="quick-lesson-body">
+                <div>
+                  <div class="quick-lesson-name">World</div>
+                  <div class="quick-lesson-sub">Places & people</div>
+                </div>
+                <div class="quick-lesson-globe">🌍</div>
+              </div>
+              <a href="activity-library.html" class="quick-lesson-arrow">▶</a>
+              <button class="btn btn--primary btn--full" style="font-size:0.85rem;padding:10px 20px;margin-top:14px;">
+                🔄 Refresh Lesson
+              </button>
+            </section>
+          </div>
+
+          <!-- Upcoming Lessons -->
+          <section class="dash-section">
+            <h2 class="dash-section__title" style="margin-bottom:16px;">Upcoming Lessons</h2>
+            <div class="upcoming-table">
+              <div class="upcoming-header">
+                <span></span>
+                <span>Topics Scheduled</span>
+                <span style="text-align:right;">Time</span>
+              </div>
+              <div class="upcoming-row">
+                <div class="upcoming-child">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Amara&backgroundColor=ffd5dc" alt="Amara" class="upcoming-avatar"/>
+                  <span>Amara</span>
+                </div>
+                <div class="upcoming-topic"><span class="topic-icon">📖</span> Words & letters</div>
+                <div class="upcoming-time"><span class="time-icon">🕐</span> 8:00 – 9:00</div>
+              </div>
+              <div class="upcoming-row">
+                <div class="upcoming-child">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John&backgroundColor=b6e3f4" alt="John" class="upcoming-avatar"/>
+                  <span>John</span>
+                </div>
+                <div class="upcoming-topic"><span class="topic-icon">🌱</span> Nature & growth</div>
+                <div class="upcoming-time"><span class="time-icon">🕐</span> 10:00 – 11:00</div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="app-col-side">
+
+          <!-- Recent Activities -->
+          <section class="dash-section">
+            <div class="dash-section__header">
+              <h2 class="dash-section__title">Recent Activities</h2>
+              <a href="activity-library.html" class="dash-see-more">VIEW ALL <span class="arrow-circle">▶</span></a>
+            </div>
+            <div class="recent-activities">
+              <div class="recent-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Amara&backgroundColor=ffd5dc" alt="Amara" class="recent-avatar"/>
+                <div class="recent-info">
+                  <div class="recent-name">Reading</div>
+                  <div class="recent-sub">Words & letters</div>
+                </div>
+                <div class="recent-score">
+                  <div class="score-num">30/35</div>
+                  <div class="score-when">Today</div>
+                </div>
+              </div>
+              <div class="recent-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John&backgroundColor=b6e3f4" alt="John" class="recent-avatar"/>
+                <div class="recent-info">
+                  <div class="recent-name">Math</div>
+                  <div class="recent-sub">Numbers & counting</div>
+                </div>
+                <div class="recent-score">
+                  <div class="score-num">18/35</div>
+                  <div class="score-when">1 day ago</div>
+                </div>
+              </div>
+              <div class="recent-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Amara&backgroundColor=ffd5dc" alt="Amara" class="recent-avatar"/>
+                <div class="recent-info">
+                  <div class="recent-name">Reading</div>
+                  <div class="recent-sub">Words & letters</div>
+                </div>
+                <div class="recent-score">
+                  <div class="score-num">29/35</div>
+                  <div class="score-when">1 day ago</div>
+                </div>
+              </div>
+              <div class="recent-item">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John&backgroundColor=b6e3f4" alt="John" class="recent-avatar"/>
+                <div class="recent-info">
+                  <div class="recent-name">Math</div>
+                  <div class="recent-sub">Numbers & counting</div>
+                </div>
+                <div class="recent-score">
+                  <div class="score-num">33/35</div>
+                  <div class="score-when">2 days ago</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reminder -->
+          <section class="dash-section reminder-card">
+            <h2 class="dash-section__title">Reminder</h2>
+            <div class="reminder-body">
+              <div class="reminder-text">Setup training for tomorrow</div>
+              <div class="reminder-emoji">⏰</div>
+            </div>
+            <button class="btn btn--primary btn--full" style="font-size:0.85rem;padding:12px 20px;margin-top:14px;">
+              Set Time →
+            </button>
+          </section>
+
+        </div>
+      </div><!-- /app-body -->
+    </main>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="toast" id="toast"></div>
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // Mobile sidebar toggle
+    const toggleBtn = document.getElementById('sidebarToggle');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('sidebarOverlay');
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+
+    // ── Load real user data on page init ──────
+    async function initDashboard() {
+      try {
+        const user = await NurtureDB.getCurrentUser();
+        if (user) {
+          // Update greeting with real name
+          const profile = await NurtureDB.getUserProfile();
+          if (profile?.full_name) {
+            document.querySelector('.topbar__title').textContent =
+              `Hello, ${profile.full_name.split(' ')[0]}!`;
+          }
+
+          // Load streak
+          const stats = await NurtureDB.getProgressStats();
+          if (stats.streak > 0) {
+            document.querySelector('.topbar__streak').textContent =
+              `🔥 ${stats.streak}-day streak`;
+          }
+
+          // Load recent progress into the recent activities list
+          const history = await NurtureDB.getProgressHistory();
+          if (history.length > 0) renderRecentActivities(history);
+
+          // Load saved activities
+          const saved = await NurtureDB.getSavedActivities();
+          if (saved.length > 0) renderSavedActivities(saved);
+        }
+      } catch (e) {
+        // Demo mode — Supabase not configured yet
+        console.log('Running in demo mode');
+      }
+    }
+
+    function renderRecentActivities(history) {
+      const container = document.querySelector('.recent-activities');
+      if (!container || history.length === 0) return;
+      const avatarSeeds = ['Amara', 'John', 'Betty'];
+      container.innerHTML = history.slice(0, 4).map(item => {
+        const when = timeAgo(item.completed_at);
+        const seed = item.children?.name || avatarSeeds[0];
+        return `
+          <div class="recent-item">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}&backgroundColor=ffd5dc"
+                 alt="${seed}" class="recent-avatar"/>
+            <div class="recent-info">
+              <div class="recent-name">${item.subject || 'Activity'}</div>
+              <div class="recent-sub">${item.topic || ''}</div>
+            </div>
+            <div class="recent-score">
+              <div class="score-num">${item.score ? item.score + '/35' : '✓'}</div>
+              <div class="score-when">${when}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderSavedActivities(saved) {
+      const row = document.querySelector('.saved-activities-row');
+      if (!row || saved.length === 0) return;
+      const icons = { Math:'➕✖️', Reading:'📖', Plants:'🌱', Art:'🎨', World:'🌍', Measurement:'📏' };
+      const bgs   = { Math:'#FFF3E0', Reading:'#E3F2FD', Plants:'#E8F5E9', Art:'#FCE4EC', World:'#E8EAF6', Measurement:'#FFF8E1' };
+      row.innerHTML = saved.slice(0, 3).map(item => `
+        <div class="saved-card" onclick="showToast('Opening ${item.subject}...')">
+          <button class="saved-card__menu" title="Delete"
+            onclick="event.stopPropagation();deleteSaved('${item.id}')">⋮</button>
+          <div class="saved-card__icon" style="background:${bgs[item.subject]||'#F5F5F5'}">
+            ${icons[item.subject] || '📋'}
+          </div>
+          <div class="saved-card__name">${item.subject}</div>
+          <div class="saved-card__sub">${item.topic}</div>
+        </div>`).join('');
+    }
+
+    async function deleteSaved(id) {
+      await NurtureDB.deleteSavedActivity(id);
+      showToast('Removed from saved');
+      setTimeout(initDashboard, 500);
+    }
+
+    function timeAgo(iso) {
+      const diff = Date.now() - new Date(iso).getTime();
+      const days = Math.floor(diff / 86400000);
+      if (days === 0) return 'Today';
+      if (days === 1) return '1 day ago';
+      return `${days} days ago`;
+    }
+
+    // Wire up logout button
+    document.querySelector('.sidebar__logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await NurtureDB.authLogout();
+    });
+
+    initDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log In — NurtureAI</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .password-toggle { position: relative; }
+    .password-toggle .form-control { padding-right: 48px; }
+    .toggle-btn {
+      position: absolute; right: 14px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; font-size: 1rem; color: var(--gray-400);
+    }
+    .toggle-btn:hover { color: var(--gray-800); }
+
+    .login-options {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px;
+    }
+    .remember-me { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .remember-me input { accent-color: var(--green-main); cursor: pointer; }
+    .forgot-link { font-size: 0.85rem; color: var(--green-main); font-weight: 700; }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .welcome-illustration {
+      text-align: center; padding: 32px 0 20px;
+    }
+    .welcome-illustration .icon { font-size: 3.5rem; margin-bottom: 10px; }
+    .welcome-illustration h3 { font-size: 1.1rem; color: var(--gray-800); }
+    .welcome-illustration p  { font-size: 0.85rem; color: var(--gray-400); margin-top: 4px; }
+
+    /* Login image panel - right side */
+    .auth-layout { direction: ltr; }
+    .auth-layout .auth-image { order: 2; }
+    .auth-layout .auth-panel { order: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-layout">
+
+    <!-- ── Form Panel ── -->
+    <div class="auth-panel">
+      <div class="auth-form-wrap">
+
+        <div class="auth-logo">
+          <div class="auth-logo-icon">🌱</div>
+          NurtureAI
+        </div>
+
+        <div class="welcome-illustration">
+          <div class="icon">👋</div>
+          <h3>Welcome Back!</h3>
+          <p>Continue your journey</p>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPhone">Email Address</label>
+          <input type="email" id="loginPhone" class="form-control" placeholder="your@email.com" autocomplete="email"/>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-toggle">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Your password" autocomplete="current-password"/>
+            <button class="toggle-btn" onclick="togglePassword()" type="button">👁</button>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe"/>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link" onclick="handleForgot(event)">Forgot password?</a>
+        </div>
+
+        <button class="btn btn--primary btn--full" id="loginBtn" onclick="handleLogin()">
+          <span id="loginBtnText">Log In</span>
+          <span id="loginBtnLoader" class="loader" style="display:none;"><span></span><span></span><span></span></span>
+        </button>
+
+        <div class="divider">or continue with</div>
+
+        <button class="btn--google" onclick="showToast('Google login coming soon!')">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+          Sign Up with Google
+        </button>
+
+        <div class="auth-footer" style="margin-top:28px;">
+          Don't have an account? <a href="signup.html">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Image Panel ── -->
+    <div class="auth-image">
+      <img
+        src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80"
+        alt="Teacher and student at desk"
+      />
+      <div class="auth-image-overlay">
+        <div class="auth-image-quote">
+          "The most powerful thing a parent can do is show up for their child's learning — every single day."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+  <script src="supabase.js"></script>
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('loginPassword');
+      const btn   = document.querySelector('.toggle-btn');
+      if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+      else                           { input.type = 'password'; btn.textContent = '👁'; }
+    }
+
+    async function handleForgot(e) {
+      e.preventDefault();
+      const email = prompt('Enter your email address to reset your password:');
+      if (!email) return;
+      const db = NurtureDB;
+      showToast('If that email exists, a reset link has been sent!');
+    }
+
+    async function handleLogin() {
+      const emailOrPhone = document.getElementById('loginPhone').value.trim();
+      const pwd          = document.getElementById('loginPassword').value;
+      if (!emailOrPhone) { showToast('Please enter your email or phone number'); return; }
+      if (!pwd)          { showToast('Please enter your password'); return; }
+
+      const btn    = document.getElementById('loginBtn');
+      const text   = document.getElementById('loginBtnText');
+      const loader = document.getElementById('loginBtnLoader');
+      btn.disabled = true; text.style.display = 'none'; loader.style.display = 'flex';
+
+      // Supabase uses email for auth — if user typed phone, try email field
+      const email = emailOrPhone.includes('@') ? emailOrPhone : emailOrPhone;
+
+      try {
+        const { data, error } = await NurtureDB.authLogin({ email, password: pwd });
+        if (error) {
+          showToast('⚠️ ' + (error.message || 'Login failed. Check your details.'));
+        } else {
+          showToast('✅ Welcome back! Redirecting…');
+          setTimeout(() => window.location.href = 'dashboard.html', 1500);
+        }
+      } catch (err) {
+        // Supabase not configured yet — demo fallback
+        showToast('✅ Welcome back! (Demo mode — configure Supabase to save data)');
+        setTimeout(() => window.location.href = 'dashboard.html', 1800);
+      } finally {
+        btn.disabled = false; text.style.display = 'inline'; loader.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

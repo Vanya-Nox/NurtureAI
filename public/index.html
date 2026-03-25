@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NurtureAI — Help Your Child Learn Smarter</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="landing.css"/>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🌱</div>
+        Nurture<span>AI</span>
+      </a>
+      <div class="navbar__links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="navbar__actions">
+        <a href="login.html" class="btn btn--outline" style="padding:10px 22px;font-size:0.9rem;">Log In</a>
+        <a href="signup.html" class="btn btn--primary" style="padding:10px 22px;font-size:0.9rem;">Sign Up</a>
+      </div>
+      <button class="navbar__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE NAV ── -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav__drawer">
+      <div class="mobile-nav__close">
+        <span class="navbar__logo" style="font-size:1.1rem;">🌱 NurtureAI</span>
+        <button id="navClose">✕</button>
+      </div>
+      <div class="mobile-nav__links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="mobile-nav__actions">
+        <a href="login.html"  class="btn btn--outline btn--full">Log In</a>
+        <a href="signup.html" class="btn btn--primary btn--full">Sign Up Free</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <div class="badge badge--green" style="margin-bottom:20px;">✨ Powered by AI</div>
+          <h1 class="hero__title">
+            Help Your Child<br>
+            Learn <span class="highlight">Smarter,</span><br>
+            Not Harder
+          </h1>
+          <p class="hero__desc">
+            NurtureAI turns any school topic into a simple, fun home activity in under 30 seconds —
+            no teaching experience needed.
+          </p>
+
+          <!-- QUICK GENERATOR -->
+          <div class="hero__generator" id="heroGenerator">
+            <div class="generator__prompt">What is your child learning today?</div>
+            <div class="generator__input-row">
+              <input
+                type="text"
+                id="heroTopicInput"
+                class="generator__input"
+                placeholder="e.g. Fractions, The Water Cycle, Adjectives…"
+                autocomplete="off"
+              />
+              <button class="btn btn--primary generator__btn" id="heroGenerateBtn">
+                <span id="heroBtnText">Generate Activity</span>
+                <span id="heroBtnLoader" class="loader" style="display:none;">
+                  <span></span><span></span><span></span>
+                </span>
+              </button>
+            </div>
+            <div class="generator__chips" id="heroChips">
+              <button class="chip" data-topic="Fractions">Fractions</button>
+              <button class="chip" data-topic="The Water Cycle">Water Cycle</button>
+              <button class="chip" data-topic="Adjectives">Adjectives</button>
+              <button class="chip" data-topic="Addition">Addition</button>
+              <button class="chip" data-topic="Plants & Nature">Plants</button>
+              <button class="chip" data-topic="Shapes">Shapes</button>
+            </div>
+          </div>
+
+          <!-- ACTIVITY OUTPUT -->
+          <div class="activity-card" id="activityCard" style="display:none;">
+            <div class="activity-card__header">
+              <span class="activity-card__icon">🎯</span>
+              <div>
+                <div class="activity-card__label">Activity Ready!</div>
+                <div class="activity-card__topic" id="activityTopic"></div>
+              </div>
+              <button class="activity-card__close" id="activityClose">✕</button>
+            </div>
+            <div class="activity-card__body" id="activityBody"></div>
+            <div class="activity-card__actions">
+              <button class="btn btn--outline" style="font-size:0.85rem;padding:10px 18px;" id="regenerateBtn">
+                🔄 Try Another
+              </button>
+              <button class="btn btn--primary" style="font-size:0.85rem;padding:10px 18px;" id="shareBtn">
+                📲 Share via WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat"><span class="stat__num">5K+</span><span class="stat__lbl">Parents</span></div>
+            <div class="stat__divider"></div>
+            <div class="stat"><span class="stat__num">&lt;30s</span><span class="stat__lbl">Per Activity</span></div>
+            <div class="stat__divider"></div>
+            <div class="stat"><span class="stat__num">100%</span><span class="stat__lbl">Free to Start</span></div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__phone">
+            <div class="phone__screen">
+              <div class="phone__app">
+                <div class="phone__app-header">
+                  <span style="font-weight:800;color:var(--green-main);font-size:0.85rem;">🌱 NurtureAI</span>
+                  <span style="font-size:0.65rem;color:var(--gray-400);">9:41 AM</span>
+                </div>
+                <div class="phone__greeting">Hi Amara! 👋</div>
+                <div class="phone__subtext">What is your child learning today?</div>
+                <div class="phone__input-mock">
+                  <span>Fractions</span>
+                  <div class="phone__cursor"></div>
+                </div>
+                <div class="phone__activity-preview">
+                  <div class="preview__tag">🎯 Activity: Fraction Pizza</div>
+                  <div class="preview__item">📋 Fold paper into halves</div>
+                  <div class="preview__item">🍕 Draw a pizza, cut in 4</div>
+                  <div class="preview__item">✏️ Label each piece ¼</div>
+                  <div class="preview__time">⏱ 10 minutes · Ages 7–9</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone__button"></div>
+          </div>
+          <div class="hero__blob blob1"></div>
+          <div class="hero__blob blob2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CHALLENGES / WHY ── -->
+  <section class="section section--pale" id="features">
+    <div class="container">
+      <div class="two-col">
+        <div class="challenges-col">
+          <div class="section-label">The Challenges</div>
+          <h2 style="font-size:1.9rem;margin-bottom:24px;">Parents face real<br>barriers every day</h2>
+          <div class="challenge-item">
+            <div class="challenge-icon challenge-icon--red">😰</div>
+            <div>
+              <div class="challenge-title">Homework Confusion</div>
+              <div class="challenge-desc">Modern curriculum feels foreign — even for educated parents.</div>
+            </div>
+          </div>
+          <div class="challenge-item">
+            <div class="challenge-icon challenge-icon--orange">⏰</div>
+            <div>
+              <div class="challenge-title">Time Poverty</div>
+              <div class="challenge-desc">After a long day at work, who has an hour to prep learning activities?</div>
+            </div>
+          </div>
+          <div class="challenge-item">
+            <div class="challenge-icon challenge-icon--purple">📚</div>
+            <div>
+              <div class="challenge-title">Resource Gap</div>
+              <div class="challenge-desc">No worksheets, no tutors, no idea where to start.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="solution-col">
+          <div class="section-label">The NurtureAI Way</div>
+          <h2 style="font-size:1.9rem;margin-bottom:24px;">Simple. Fast.<br>Made for <span class="highlight">real parents.</span></h2>
+          <div class="solution-item">
+            <div class="solution-icon">✅</div>
+            <div>
+              <div class="solution-title">Step-by-Step Clarity</div>
+              <div class="solution-desc">Every activity uses plain language and household items — no prep needed.</div>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-icon">✅</div>
+            <div>
+              <div class="solution-title">Instant Parent Support</div>
+              <div class="solution-desc">Know exactly what your child needs and how to guide them confidently.</div>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-icon">✅</div>
+            <div>
+              <div class="solution-title">Confidence Building</div>
+              <div class="solution-desc">AI translates complex topics into moments parents actually feel good about.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px;">
+        <div class="section-label">The Process</div>
+        <h2 style="font-size:2.2rem;">Three steps to smarter learning</h2>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon">👤</div>
+          <h3>Sign Up</h3>
+          <p>Create your family profile and set your child's grade in seconds.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon">💬</div>
+          <h3>Enter a Topic</h3>
+          <p>Type a question, take a photo of homework, or record a voice note.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon">🎯</div>
+          <h3>Get Guidance</h3>
+          <p>Receive a simple explanation and activity that helps guide your child.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="section section--pale">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <div class="section-label">Why Choose Us</div>
+        <h2 style="font-size:2rem;">Loved by parents, trusted by teachers</h2>
+      </div>
+      <div class="testimonials-row">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"I used to dread homework time. Now NurtureAI gets me the right words to explain fractions without tears or frustration."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SA</div>
+            <div>
+              <div class="author-name">Sarah Ayode</div>
+              <div class="author-role">Mother of two, Lagos</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card testimonial-card--featured">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"As a working dad, my time is limited. This platform helps me jump into a learning activity without spending 20 minutes trying to figure out assignments."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">KP</div>
+            <div>
+              <div class="author-name">Kenny Peters</div>
+              <div class="author-role">Stay-at-home dad, 2 kids</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"I recommend NurtureAI to all my students' parents. It bridges classroom learning with home practice in a very simple way."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AG</div>
+            <div>
+              <div class="author-name">Azriella Gabriel</div>
+              <div class="author-role">Primary School Teacher</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px;">
+        <div class="section-label">Our Pricing Plans</div>
+        <h2 style="font-size:2rem;">Choose a plan that fits your child's needs</h2>
+        <p style="color:var(--gray-600);margin-top:10px;">Start free. Upgrade anytime.</p>
+      </div>
+      <div class="pricing-row">
+        <div class="price-card">
+          <div class="price-name">Free</div>
+          <div class="price-amount">$0<span>/mo</span></div>
+          <ul class="price-features">
+            <li>✓ 5 activities per week</li>
+            <li>✓ Easy explanations</li>
+            <li>✓ 1 child profile</li>
+            <li>✓ Step-by-step guidance</li>
+          </ul>
+          <a href="signup.html" class="btn btn--outline btn--full">Current Plan</a>
+        </div>
+        <div class="price-card price-card--featured">
+          <div class="price-badge">RECOMMENDED</div>
+          <div class="price-name">Standard</div>
+          <div class="price-amount">$9<span>/mo</span></div>
+          <ul class="price-features">
+            <li>✓ Unlimited activities</li>
+            <li>✓ Faster response generation</li>
+            <li>✓ Up to 3 children profiles</li>
+            <li>✓ Save & reuse activities</li>
+          </ul>
+          <a href="signup.html" class="btn btn--white btn--full">Start 7-day free trial</a>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Premium</div>
+          <div class="price-amount">$22<span>/mo</span></div>
+          <ul class="price-features">
+            <li>✓ Unlimited activities</li>
+            <li>✓ Personalised suggestions</li>
+            <li>✓ Up to 6 children profiles</li>
+            <li>✓ Printable activities</li>
+          </ul>
+          <a href="signup.html" class="btn btn--outline btn--full">Buy Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section section--pale" id="faq">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <div class="section-label">Frequently Asked Questions</div>
+        <h2 style="font-size:2rem;">Everything you need to know about NurtureAI</h2>
+      </div>
+      <div class="faq-list" style="max-width:720px;margin:0 auto;">
+        <div class="faq-item">
+          <button class="faq-q">Do I need teaching experience? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Not at all! NurtureAI is designed for every parent, regardless of educational background. The AI does the heavy lifting.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What materials do we need for learning? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Only everyday household items — paper, cups, pencils, rice, etc. No special purchases required.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does each activity take? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Most activities take 5–15 minutes — designed to fit into a busy parent's schedule.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I use this for multiple children? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes! We have pricing plans that suit your family size. The Standard plan supports up to 3 children profiles.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is this suitable for all ages? <span class="faq-icon">+</span></button>
+          <div class="faq-a">NurtureAI is optimised for children aged 4–12 (primary school level). Activities are tailored to the appropriate age and grade.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="cta-banner">
+    <div class="container" style="text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🌱</div>
+      <h2 style="font-size:2.2rem;color:white;margin-bottom:16px;">Start supporting your child today</h2>
+      <p style="color:rgba(255,255,255,0.8);margin-bottom:32px;font-size:1.1rem;">
+        Join thousands of parents making learning a daily habit — for free.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="signup.html" class="btn btn--white btn--lg">Get Started Free</a>
+        <a href="#how-it-works" class="btn btn--lg" style="border:2px solid rgba(255,255,255,0.5);color:white;">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="navbar__logo" style="margin-bottom:12px;">🌱 NurtureAI</div>
+          <p>Helping parents turn everyday moments into simple learning experiences. No stress. No confusion. Just learning together.</p>
+          <div class="footer__social">
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Email">✉️</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__heading">Company</div>
+          <a href="#">About Us</a>
+          <a href="#">Why Choose Us</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div>
+          <div class="footer__heading">Support</div>
+          <a href="#">Help</a>
+          <a href="#faq">FAQs</a>
+          <a href="#">Safety</a>
+        </div>
+        <div>
+          <div class="footer__heading">Product</div>
+          <a href="#features">Features</a>
+          <a href="#">AI Assistant</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 NurtureAI. Helping Kids Learn Smarter</span>
+        <span>Email: <a href="mailto:support@nurtureai.com">support@nurtureai.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
